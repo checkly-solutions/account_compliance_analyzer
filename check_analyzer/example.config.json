@@ -1,0 +1,73 @@
+{
+  "_comment": "Example configuration file - place alongside your CSV with matching name",
+  "_example": "For 'myaccount.csv', create 'myaccount.config.json'",
+
+  "max_frequency": 2,
+  "_max_frequency_help": "Maximum check frequency in minutes (must be a Checkly-supported value)",
+
+  "mttd_target": 5,
+  "_mttd_target_help": "Target MTTD in minutes (for display purposes, independent of frequency)",
+
+  "require_parallel": true,
+  "_require_parallel_help": "Whether checks must run in parallel across locations",
+
+  "locations": {
+    "_help": "Each region supports two modes: 'count' (minimum number) or 'specific' (exact locations)",
+
+    "na": {
+      "mode": "specific",
+      "_mode_options": ["specific", "count"],
+      "required": ["us-east-1", "us-east-2", "us-west-1", "us-west-2", "ca-central-1"],
+      "_available": "us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-1 (N. California), us-west-2 (Oregon), ca-central-1 (Montreal)"
+    },
+
+    "eu": {
+      "mode": "specific",
+      "required": ["eu-west-1", "eu-central-1", "eu-west-2", "eu-west-3", "me-south-1", "af-south-1"],
+      "_available": "eu-west-1 (Ireland), eu-central-1 (Frankfurt), eu-west-2 (London), eu-west-3 (Paris), eu-north-1 (Stockholm), eu-south-1 (Milan), me-south-1 (Bahrain), af-south-1 (Cape Town)"
+    },
+
+    "asia": {
+      "mode": "specific",
+      "required": ["ap-southeast-1", "ap-northeast-1", "ap-southeast-2", "ap-south-1", "ap-northeast-2", "ap-east-1"],
+      "_available": "ap-southeast-1 (Singapore), ap-northeast-1 (Tokyo), ap-northeast-3 (Osaka), ap-east-1 (Hong Kong), ap-southeast-2 (Sydney), ap-northeast-2 (Seoul), ap-south-1 (Mumbai), ap-southeast-3 (Jakarta)"
+    },
+
+    "sa": {
+      "mode": "count",
+      "min_count": 0,
+      "_available": "sa-east-1 (São Paulo)",
+      "_help": "South America - set min_count: 1 to require coverage"
+    }
+  },
+
+  "_examples": {
+    "relaxed_config": {
+      "max_frequency": 4,
+      "mttd_target": 10,
+      "require_parallel": false,
+      "locations": {
+        "na": { "mode": "count", "min_count": 2 },
+        "eu": { "mode": "count", "min_count": 2 },
+        "asia": { "mode": "count", "min_count": 1 },
+        "sa": { "mode": "count", "min_count": 0 }
+      }
+    },
+    "minimal_config": {
+      "_comment": "Only override what you need - everything else uses defaults",
+      "max_frequency": 5,
+      "mttd_target": 10
+    },
+    "portal_tier_config": {
+      "max_frequency": 4,
+      "mttd_target": 10,
+      "require_parallel": false,
+      "locations": {
+        "na": { "mode": "specific", "required": ["us-east-1"] },
+        "eu": { "mode": "specific", "required": ["eu-west-1"] },
+        "asia": { "mode": "count", "min_count": 0 },
+        "sa": { "mode": "count", "min_count": 0 }
+      }
+    }
+  }
+}
